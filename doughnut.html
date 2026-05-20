@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Special Doughnut | chercheuses</title>
+    <meta name="description" content="菓子屋chercheuse（シェルシューズ）のスピンオフ店「Super Special Doughnut（スーパースペシャルドーナッツ）」。パティシエがこだわり抜いた、唯一無二の特別なドーナッツをお届けします。">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .doughnut-page {
+            background-color: var(--primary-bg);
+            padding-top: 100px; /* Header spacing */
+        }
+        
+        .doughnut-hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            background-color: #f5f2ed;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .doughnut-logo {
+            max-width: 320px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .doughnut-sub {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            letter-spacing: 0.1em;
+            margin-top: 10px;
+        }
+
+        .doughnut-quote-section {
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+        
+        .doughnut-quote {
+            max-width: 800px;
+            margin: 0 auto;
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            line-height: 2;
+            color: var(--accent-color);
+            position: relative;
+            padding: 0 30px;
+            font-weight: 400;
+        }
+
+        .doughnut-quote::before,
+        .doughnut-quote::after {
+            content: '"';
+            font-size: 3rem;
+            font-family: var(--serif);
+            position: absolute;
+            opacity: 0.2;
+            line-height: 1;
+        }
+        
+        .doughnut-quote::before {
+            top: -20px;
+            left: 0;
+        }
+        
+        .doughnut-quote::after {
+            bottom: -40px;
+            right: 0;
+        }
+
+        .doughnut-story-section {
+            padding: 60px 0;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-img-wrap {
+            width: 100%;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .story-img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .story-img:hover {
+            transform: scale(1.03);
+        }
+
+        .story-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        .story-text p {
+            margin-bottom: 25px;
+        }
+
+        .doughnut-info-section {
+            background-color: #f5f2ed;
+            padding: 80px 0;
+        }
+
+        .info-card {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .info-card dl {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 25px 10px;
+        }
+
+        .info-card dt {
+            font-weight: 500;
+            color: var(--accent-color);
+            border-right: 1px solid #ddd;
+        }
+
+        .info-card dd {
+            padding-left: 15px;
+        }
+
+        .info-instagram-link {
+            font-weight: bold;
+            text-decoration: underline;
+            color: var(--accent-color);
+        }
+
+        .back-btn-wrap {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .doughnut-page {
+                padding-top: 70px;
+            }
+            .doughnut-hero {
+                padding: 40px 15px;
+            }
+            .doughnut-logo {
+                max-width: 240px;
+            }
+            .doughnut-quote-section {
+                padding: 50px 20px 30px;
+            }
+            .doughnut-quote {
+                font-size: 1.05rem;
+                line-height: 1.8;
+                padding: 0 15px;
+            }
+            .doughnut-quote br {
+                display: none;
+            }
+            .doughnut-quote::before {
+                top: -25px;
+                left: -5px;
+            }
+            .doughnut-quote::after {
+                bottom: -35px;
+                right: -5px;
+            }
+            .doughnut-story-section {
+                padding: 30px 20px;
+            }
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .story-img-wrap {
+                max-height: 300px;
+            }
+            .story-img {
+                height: 100%;
+                object-fit: cover;
+            }
+            .story-text {
+                font-size: 0.95rem;
+                line-height: 1.8;
+                text-align: justify;
+            }
+            .story-text p {
+                margin-bottom: 20px;
+            }
+            .doughnut-info-section {
+                padding: 50px 20px;
+            }
+            .info-card {
+                padding: 25px 20px;
+            }
+            .info-card dl {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .info-card dt {
+                border-right: none;
+                padding-bottom: 2px;
+                font-size: 0.9rem;
+            }
+            .info-card dd {
+                padding-left: 0;
+                font-size: 0.95rem;
+                margin-bottom: 15px;
+            }
+            .info-card dd:last-child {
+                margin-bottom: 0;
+            }
+            .back-btn-wrap {
+                margin-top: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header" class="scrolled">
+        <div class="header-inner">
+            <div class="header-sns">
+                <a href="https://www.instagram.com/chercheuses_/" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <a href="https://x.com/chercheuses_?s=11&t=q0QyxfvBUruZ1zU8ps61Qg" target="_blank" rel="noopener" aria-label="X">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                </a>
+                <a href="https://www.facebook.com/chercheuses.dessert/" target="_blank" rel="noopener" aria-label="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+            </div>
+            <nav class="nav-desktop">
+                <ul>
+                    <li><a href="index.html#top">Top</a></li>
+                    <li><a href="index.html#concept">Concept</a></li>
+                    <li><a href="index.html#menu">Menu</a></li>
+                    <li><a href="index.html#special">Special</a></li>
+                    <li><a href="index.html#shop">Shop Info</a></li>
+                    <li><a href="https://chercheuses.raku-uru.jp/" target="_blank" rel="noopener">Online Shop</a></li>
+                    <li><a href="contact.html" class="btn-contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-mobile" id="nav-mobile">
+        <ul>
+            <li><a href="index.html#top">Top</a></li>
+            <li><a href="index.html#concept">Concept</a></li>
+            <li><a href="index.html#menu">Menu</a></li>
+            <li><a href="index.html#special">Special</a></li>
+            <li><a href="index.html#shop">Shop Info</a></li>
+            <li><a href="https://chercheuses.raku-uru.jp/" target="_blank" rel="noopener">Online Shop</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-mobile-sns">
+            <a href="https://www.instagram.com/chercheuses_/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+            <a href="https://x.com/chercheuses_?s=11&t=q0QyxfvBUruZ1zU8ps61Qg" target="_blank" rel="noopener" aria-label="X">X</a>
+            <a href="https://www.facebook.com/chercheuses.dessert/" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+        </div>
+    </nav>
+
+    <main class="doughnut-page">
+        <!-- Hero Section -->
+        <section class="doughnut-hero">
+            <img src="スーパースペシャルドーナッツ.png" alt="Super Special Doughnut ロゴ" class="doughnut-logo">
+        </section>
+
+        <!-- Quote Section -->
+        <section class="doughnut-quote-section container">
+            <div class="doughnut-quote">
+                「パティシエがこだわって作ったドーナッツが食べたいな。<br>
+                安価なイメージが強すぎて高級食材を使用したり、<br class="sp-only">
+                オペレーションの難しいドーナッツがないな。<br>
+                ないから作るしかないな。」
+            </div>
+        </section>
+
+        <!-- Story Section -->
+        <section class="doughnut-story-section container">
+            <div class="story-grid">
+                <div class="story-img-wrap">
+                    <img src="スーパースペシャルドーナッツ2.png" alt="スーパースペシャルドーナッツ商品" class="story-img">
+                </div>
+                <div class="story-text">
+                    <p>
+                        2021年。新型コロナウイルス感染症の感染拡大に伴い、メインブランド「chercheuses」の主な活動であったデセールコース（イートイン営業）を休止しました。
+                    </p>
+                    <p>
+                        デセールコースへの情熱を封印された私たちは、パンデミックが治るまでドーナッツを研究課題とし、スピンオフブランドとして「スーパースペシャルドーナッツ」を誕生させました。
+                    </p>
+                    <p>
+                        東京都江東区森下にて2021〜2024年の年間限定で店を構え営業。その後はchercheusesにて基本土日販売と、日本各地のイベントに出店しています。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="doughnut-info-section">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <span class="en-title">Brand Info</span>
+                    <h2 class="section-title">ブランド情報</h2>
+                </div>
+                <div class="info-card">
+                    <dl>
+                        <dt>位置づけ</dt>
+                        <dd>菓子屋chercheuse（シェルシューズ）のスピンオフ店</dd>
+                        
+                        <dt>営業スタイル</dt>
+                        <dd>chercheusesでの不定期営業（基本土日販売）や、各地イベントへの出店</dd>
+                        
+                        <dt>Instagram</dt>
+                        <dd>
+                            <a href="https://www.instagram.com/super_special_doughnut" target="_blank" rel="noopener" class="info-instagram-link">@super_special_doughnut</a>
+                        </dd>
+                    </dl>
+                </div>
+                
+                <div class="back-btn-wrap">
+                    <a href="index.html#special" class="btn-outline">メインページに戻る</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-sns">
+                <a href="https://www.instagram.com/chercheuses_/" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+                <a href="https://x.com/chercheuses_?s=11&t=q0QyxfvBUruZ1zU8ps61Qg" target="_blank" rel="noopener" aria-label="X">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                </a>
+                <a href="https://www.facebook.com/chercheuses.dessert/" target="_blank" rel="noopener" aria-label="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                </a>
+            </div>
+            <p class="copyright">&copy; <script>document.write(new Date().getFullYear())</script> chercheuses All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>

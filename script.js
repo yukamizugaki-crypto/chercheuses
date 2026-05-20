@@ -105,4 +105,26 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // Contact Form to Mailto
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const tel = document.getElementById('tel').value;
+            const message = document.getElementById('message').value;
+            
+            const subject = encodeURIComponent(`【お問い合わせ】chercheuses - ${name}様より`);
+            const body = encodeURIComponent(
+                `お名前: ${name}\n` +
+                `メールアドレス: ${email}\n` +
+                `電話番号: ${tel}\n\n` +
+                `お問い合わせ内容:\n${message}`
+            );
+            
+            window.location.href = `mailto:chercheuses.contact@gmail.com?subject=${subject}&body=${body}`;
+        });
+    }
 });
